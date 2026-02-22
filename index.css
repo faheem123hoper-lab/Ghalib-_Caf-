@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 35% 11%;
+    --foreground: 40 60% 93%;
+    --card: 0 35% 11%;
+    --card-foreground: 40 60% 93%;
+    --popover: 0 35% 11%;
+    --popover-foreground: 40 60% 93%;
+    --primary: 42 65% 53%;
+    --primary-foreground: 0 35% 11%;
+    --secondary: 0 25% 7%;
+    --secondary-foreground: 40 60% 93%;
+    --muted: 30 20% 25%;
+    --muted-foreground: 35 30% 70%;
+    --accent: 42 65% 53%;
+    --accent-foreground: 0 35% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 40% 30%;
+    --input: 30 20% 25%;
+    --ring: 42 65% 53%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A03A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5B14B;
+}
+
+/* Grain overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-accent {
+  font-family: 'Cinzel', serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Gold accent color */
+.text-gold {
+  color: #D4A03A;
+}
+
+.bg-gold {
+  background-color: #D4A03A;
+}
+
+.border-gold {
+  border-color: rgba(212, 160, 58, 0.35);
+}
+
+/* Background colors */
+.bg-auburn {
+  background-color: #2B0F0F;
+}
+
+.bg-dark {
+  background-color: #1A0A0A;
+}
+
+/* Text colors */
+.text-ivory {
+  color: #F7E8C6;
+}
+
+.text-sand {
+  color: #C9B69A;
+}
+
+/* Media card styling */
+.media-card {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.media-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 160, 58, 0.35), transparent 50%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Button styling */
+.btn-primary {
+  @apply px-8 py-3 rounded-full font-accent text-sm tracking-widest uppercase transition-all duration-300;
+  background-color: #D4A03A;
+  color: #2B0F0F;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 160, 58, 0.35);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Accent label styling */
+.accent-label {
+  @apply font-accent text-xs tracking-[0.18em] uppercase text-gold;
+}
+
+/* Section base */
+.section-pinned {
+  @apply relative w-screen h-screen overflow-hidden;
+  background-color: #2B0F0F;
+}
+
+/* Form styling */
+.form-input {
+  @apply w-full px-4 py-3 rounded-lg bg-white/5 border border-gold/30 text-ivory placeholder:text-sand/50 focus:outline-none focus:border-gold/60 transition-colors;
+}
+
+/* Testimonial card */
+.testimonial-card {
+  @apply p-7 rounded-[22px] border;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(212, 160, 58, 0.25);
+}
+
+/* Navigation link underline */
+.nav-link {
+  @apply relative;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* Perspective for 3D transforms */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
